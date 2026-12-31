@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaa6c8">
+<meta name="description" content="Jardín mágico de lirios rosados con animaciones.">
+<title>Jardín de Lirios · Edición Mágica</title>
+<style>
+:root{--pink:#f48bb8;--deep:#8e416d;--leaf:#47795a;--cream:#fff5fa}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,"Times New Roman",serif;color:#fff8fc;background:#291b36}
+.scene{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;
+background:radial-gradient(ellipse at 50% 68%,#f6b5d0 0%,#bd789f 27%,transparent 58%),
+radial-gradient(ellipse at 15% 15%,#ffe5f0 0%,transparent 35%),
+linear-gradient(155deg,#f8cddd 0%,#b77b9e 42%,#47304f 100%)}
+.scene:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.36;background-image:radial-gradient(#fff 1px,transparent 1.8px);background-size:37px 41px;animation:starfield 32s linear infinite}
+@keyframes starfield{to{background-position:150px -180px}}
+.aurora{position:absolute;z-index:-1;inset:-20%;background:conic-gradient(from 90deg at 50% 50%,transparent,#ffd6e8aa,transparent,#e8a9d088,transparent);filter:blur(55px);opacity:.42;animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:rotate(35deg) scale(1.2);opacity:.7}}
+header{position:absolute;z-index:10;top:max(26px,env(safe-area-inset-top));width:100%;text-align:center;padding:0 16px;text-shadow:0 3px 20px #6f315b88}
+.eyebrow{font:600 9px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase}
+h1{font-size:clamp(35px,9vw,58px);font-weight:400;font-style:italic;margin:8px 0 4px}
+.subtitle{font:10px Arial,sans-serif;letter-spacing:.2em}
+.ground-glow{position:absolute;left:10%;right:10%;bottom:5%;height:28%;background:#ffb4d7;filter:blur(65px);opacity:.32;z-index:-1}
+.garden{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8vh}
+.flower{position:absolute;bottom:5%;width:clamp(132px,36vw,220px);height:clamp(290px,59vh,440px);transform-origin:50% 100%;animation:sway 5.5s ease-in-out infinite alternate;filter:drop-shadow(0 12px 15px #44243c66)}
+.flower:nth-child(1){left:0;transform:rotate(-12deg) scale(.76);animation-delay:-2s}
+.flower:nth-child(2){left:50%;transform:translateX(-50%) scale(1.08);z-index:2}
+.flower:nth-child(3){right:0;transform:rotate(12deg) scale(.82);animation-delay:-3s}
+@keyframes sway{from{margin-left:-5px}to{margin-left:5px}}
+.stem{position:absolute;bottom:0;left:50%;width:7px;height:62%;transform:translateX(-50%);border-radius:100%;background:linear-gradient(90deg,#28513e,#9bc78b 48%,#315a43);box-shadow:0 0 8px #b5e0a455}
+.leaf{position:absolute;bottom:22%;width:78px;height:30px;background:linear-gradient(135deg,#b5d69a,#387252 65%,#244b3b);border-radius:100% 0 100% 0;box-shadow:inset 0 2px 5px #eaffd966}
+.leaf.l{left:0;transform:rotate(22deg)}.leaf.r{right:0;bottom:35%;transform:scaleX(-1) rotate(22deg)}
+.bloom{position:absolute;top:0;left:50%;width:100%;aspect-ratio:1;transform:translateX(-50%);animation:bloom-in 1.8s cubic-bezier(.15,.75,.2,1) both}
+@keyframes bloom-in{0%{transform:translateX(-50%) scale(.05) rotate(-30deg);opacity:0}70%{transform:translateX(-50%) scale(1.08) rotate(5deg);opacity:1}100%{transform:translateX(-50%) scale(1) rotate(0);opacity:1}}
+.petal{position:absolute;left:50%;top:50%;width:34%;height:58%;transform-origin:50% 88%;border-radius:55% 55% 48% 48%/70% 70% 35% 35%;
+background:radial-gradient(ellipse at 50% 74%,#fff9fc 0 4%,#ffd0e2 20%,#f18ab7 54%,#c34c87 84%,#85365f 100%);
+border:1px solid #fff7f5a8;box-shadow:inset 0 0 16px #fff9,0 0 20px #ffb5d477;
+animation:petal-open 1.5s cubic-bezier(.2,.8,.2,1) both}
+.petal:before{content:"";position:absolute;left:49%;top:10%;height:76%;width:2px;border-radius:50%;background:linear-gradient(transparent,#fff9,transparent);filter:blur(.4px)}
+.p1{--angle:0deg}.p2{--angle:60deg}.p3{--angle:120deg}.p4{--angle:180deg}.p5{--angle:240deg}.p6{--angle:300deg}
+.petal{transform:translate(-50%,-88%) rotate(var(--angle)) scaleY(.12)}
+@keyframes petal-open{0%{transform:translate(-50%,-88%) rotate(var(--angle)) scaleY(.08);opacity:.15}75%{transform:translate(-50%,-88%) rotate(var(--angle)) scaleY(1.08)}100%{transform:translate(-50%,-88%) rotate(var(--angle)) scaleY(1);opacity:1}}
+.petal:nth-child(1){animation-delay:.15s}.petal:nth-child(2){animation-delay:.32s}.petal:nth-child(3){animation-delay:.49s}.petal:nth-child(4){animation-delay:.66s}.petal:nth-child(5){animation-delay:.83s}.petal:nth-child(6){animation-delay:1s}
+.center{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);border-radius:50%;background:radial-gradient(circle,#fff9c7 0 12%,#f4bd59 32%,#b65c79 76%);box-shadow:0 0 28px #ffe4a9;animation:center-pop .7s 1.25s cubic-bezier(.2,1.5,.5,1) forwards}
+@keyframes center-pop{to{transform:translate(-50%,-50%) scale(1)}}
+.spark{position:absolute;color:#fff8e5;text-shadow:0 0 10px white,0 0 22px #ffcae5;pointer-events:none;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12;transform:scale(.4) rotate(0)}to{opacity:1;transform:scale(1.3) rotate(40deg)}}
+.falling{position:absolute;top:-35px;pointer-events:none;color:#ffe4ef;text-shadow:0 0 8px #fff;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110svh,0) rotate(820deg);opacity:0}}
+.burst{position:absolute;z-index:8;left:var(--x);top:var(--y);width:7px;height:7px;border-radius:50%;background:#fff6dc;box-shadow:0 0 12px 4px #ffdbed;pointer-events:none;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--bx),var(--by)) scale(.05);opacity:0}}
+.footer{position:absolute;z-index:10;bottom:max(20px,env(safe-area-inset-bottom));width:100%;text-align:center;font:10px Arial,sans-serif;letter-spacing:.12em;text-shadow:0 2px 9px #543047}
+.footer span{display:inline-block;padding:12px 17px;border:1px solid #ffffff88;border-radius:30px;background:#ffffff20;backdrop-filter:blur(9px)}
+.controls{position:absolute;z-index:11;right:14px;top:max(18px,env(safe-area-inset-top));display:flex;gap:8px}
+.controls button{border:1px solid #ffffff88;background:#ffffff25;color:white;border-radius:50%;width:39px;height:39px;font-size:17px;backdrop-filter:blur(8px)}
+@media(max-height:650px){header{top:12px}h1{font-size:34px}.garden{padding-bottom:5vh}.flower{height:53vh}.footer{bottom:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+<div class="aurora"></div><div class="ground-glow"></div>
+<header><div class="eyebrow">un pequeño universo floral</div><h1>Jardín de Lirios</h1><div class="subtitle">MAGIA EN CADA PÉTALO</div></header>
+<div class="controls"><button id="sound" aria-label="Activar o desactivar sonido" title="Sonido">♫</button><button id="bloom" aria-label="Hacer florecer" title="Hacer florecer">✿</button></div>
+<section class="garden" aria-hidden="true">
+<div class="flower"><div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div><div class="bloom"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="center"></i></div></div>
+<div class="flower"><div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div><div class="bloom"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="center"></i></div></div>
+<div class="flower"><div class="stem"></div><div class="leaf l"></div><div class="leaf r"></div><div class="bloom"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="center"></i></div></div>
+</section>
+<div class="footer"><span>✧ TOCA EN CUALQUIER LUGAR PARA DESATAR LA MAGIA ✧</span></div>
+</main>
+<script>
+const scene=document.querySelector('#scene');
+const glyphs=['✧','✦','⋆','♡','✿'];
+let soundOn=false, audioCtx=null;
+function sparkle(x,y){const e=document.createElement('span');e.className='spark';e.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];e.style.left=(x??Math.random()*100)+'%';e.style.top=(y??Math.random()*78)+'%';e.style.fontSize=(11+Math.random()*20)+'px';e.style.animationDelay=Math.random()*1.5+'s';scene.append(e);setTimeout(()=>e.remove(),3000)}
+function petal(){const e=document.createElement('span');e.className='falling';e.textContent=['✿','❀','♡'][Math.floor(Math.random()*3)];e.style.left=Math.random()*100+'%';e.style.fontSize=12+Math.random()*18+'px';e.style.setProperty('--drift',(Math.random()*180-90)+'px');e.style.animationDuration=7+Math.random()*8+'s';scene.append(e);setTimeout(()=>e.remove(),16000)}
+function burst(x,y){for(let i=0;i<24;i++){const e=document.createElement('i');e.className='burst';e.style.setProperty('--x',x+'px');e.style.setProperty('--y',y+'px');const a=Math.PI*2*i/24, d=45+Math.random()*100;e.style.setProperty('--bx',Math.cos(a)*d+'px');e.style.setProperty('--by',Math.sin(a)*d+'px');scene.append(e);setTimeout(()=>e.remove(),1000)}}
+function chime(){if(!soundOn)return;try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=660+Math.random()*440;g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.35);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.36)}catch(e){}}
+function magic(x,y){const r=scene.getBoundingClientRect();const px=x??r.width/2,py=y??r.height*.55;burst(px,py);for(let i=0;i<18;i++)setTimeout(()=>sparkle(px/r.width*100+(Math.random()*14-7),py/r.height*100+(Math.random()*12-6)),i*35);for(let i=0;i<9;i++)setTimeout(petal,i*55);chime()}
+for(let i=0;i<32;i++)setTimeout(()=>sparkle(),i*75);
+setInterval(petal,360);setInterval(()=>sparkle(),560);
+scene.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;magic(e.clientX,e.clientY)});
+document.querySelector('#bloom').addEventListener('click',()=>magic());
+document.querySelector('#sound').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫':'♪';if(soundOn)chime()});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

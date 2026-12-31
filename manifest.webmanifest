@@ -1,0 +1,11 @@
+{
+  "name": "Jardín de Lirios - Edición Mágica",
+  "short_name": "Jardín de Lirios",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eaa6c8",
+  "theme_color": "#eaa6c8",
+  "description": "Lirios rosados animados, destellos y pétalos mágicos."
+}
